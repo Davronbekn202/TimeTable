@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Students</h2>
+
+<a href="add/">+ Add Student</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for obj in data %}
+    <tr>
+        <td>{{ obj.id }}</td>
+        <td>{{ obj }}</td>
+        <td>
+            <a href="{{ obj.id }}/">View</a>
+            <a href="{{ obj.id }}/update/">Edit</a>
+            <a href="{{ obj.id }}/delete/">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,8 +1,9 @@
 import calendar
-from .models import BaseModel
+from .models import Attendance
 
 
 class Calendar(calendar.HTMLCalendar):
+
     def __init__(self, year=None, month=None, course=None):
         self.year = year
         self.month = month
@@ -20,8 +21,8 @@ class Calendar(calendar.HTMLCalendar):
             d += f'''
             <li>
                 <div class="event-box">
-                    <span class="group">{event.group_name}</span><br>
-                    <span class="name">{event.name}</span><br>
+                    <span class="group">{event.student.group.group_name}</span><br>
+                    <span class="name">{event.student.name}</span><br>
                     <small>{event.start.strftime("%H:%M")} - {event.end.strftime("%H:%M")}</small>
                 </div>
             </li>
@@ -39,15 +40,16 @@ class Calendar(calendar.HTMLCalendar):
         return f'<tr>{week}</tr>'
 
     def formatmonth(self, withyear=True):
-        events = BaseModel.objects.filter(
+
+        events = Attendance.objects.filter(
             start__year=self.year,
             start__month=self.month,
-            course=self.course
+            student__group__course=self.course
         )
 
-        cal = f'<table class="calendar">\n'
-        cal += f'{self.formatmonthname(self.year, self.month, withyear=True)}'
-        cal += f'{self.formatweekheader()}'
+        cal = '<table class="calendar">'
+        cal += self.formatmonthname(self.year, self.month, withyear=withyear)
+        cal += self.formatweekheader()
 
         for week in self.monthdays2calendar(self.year, self.month):
             cal += self.formatweek(week, events)

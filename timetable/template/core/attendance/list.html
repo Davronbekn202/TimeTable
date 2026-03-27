@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Attendance</h2>
+    <a href="add/" class="btn btn-primary">+ Add</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Record</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for obj in data %}
+        <tr>
+            <td>{{ obj.id }}</td>
+            <td>{{ obj }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

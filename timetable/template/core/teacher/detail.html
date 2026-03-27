@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Teacher Detail</h2>
+
+<p><strong>ID:</strong> {{ item.id }}</p>
+<p><strong>Name:</strong> {{ item.name }}</p>
+<p><strong>Subject:</strong> {{ item.subject }}</p>
+
+<a href="/teachers/" class="btn btn-secondary">Back</a>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Courses</h2>
+
+<a href="add/">+ Add Course</a>
+
+<ul>
+    {% for course in courses %}
+        <li>
+            {{ course.name }}
+            <a href="{{ course.id }}/">View</a>
+            <a href="{{ course.id }}/update/">Edit</a>
+            <a href="{{ course.id }}/delete/">Delete</a>
+            <a href="{{ course.id }}/calendar/">Calendar</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Calendar - {{ course.name }} ({{ year }})</h2>
+
+{% for month in months %}
+    <div style="margin-bottom: 20px;">
+        {{ month|safe }}
+    </div>
+{% endfor %}
+
+<a href="/courses/">Back to Courses</a>
+
+{% endblock %}
